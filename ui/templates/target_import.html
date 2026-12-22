@@ -1,0 +1,10 @@
+{{define "content"}}{{$p := .D.X}}
+<section class="card"><h1>Import targets</h1><p class="hint">{{$p.Name}}, {{$p.From}} to {{$p.To}}</p><form method="post" action="{{.D.Action}}" enctype="multipart/form-data">{{csrf $}}{{formerror .D.F}}
+<div class="field"><label for="file">CSV file</label><input id="file" type="file" name="file" accept=".csv,text/csv"></div>
+{{textarea .D.F "text" "Or paste the lines here"}}
+<div class="actions"><button type="submit">Import</button><a class="button ghost" href="{{.D.Back}}">Cancel</a></div></form></section>
+<section class="card"><h2>Format</h2><pre>rep,bonus{{range $p.Metrics}},{{.Measure.Code}}{{end}}
+R100,1000{{range $p.Metrics}},{{if eq .Measure.Kind "sum"}}50000{{else}}90{{end}}{{end}}</pre>
+<ul><li>One line for each rep, one column for each measure of the plan. Comma or semicolon separates the columns.</li><li>Bonus and targets are for the whole period.</li><li>Reps that are in the plan are changed, others are added. First and last day stay as they are.</li><li>One wrong line stops the whole file.</li></ul>
+<p><a class="button ghost" href="/plans/{{$p.ID}}/targets.csv">Export the targets in this format</a></p></section>
+{{end}}

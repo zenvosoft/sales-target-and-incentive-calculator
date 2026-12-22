@@ -1,0 +1,10 @@
+{{define "content"}}{{$v := .D}}
+<div class="page-head"><h1>{{$v.Label}}{{if not $v.Active}} {{badge "muted" "Not active"}}{{end}}{{if $v.Erased}} {{badge "muted" "Personal data erased"}}{{end}}</h1><div class="actions">{{if not $v.Erased}}<a class="button ghost" href="/reps/{{$v.ID}}/edit">Edit</a>{{end}}<a class="button ghost" href="/results?rep={{$v.ID}}">Results</a></div></div>
+<section class="card"><dl class="facts"><dt>Team</dt><dd>{{or $v.Team "–"}}</dd><dt>Login</dt><dd>{{if $v.Username}}{{$v.Username}}{{else}}none, the rep cannot see the bonus{{end}}</dd></dl></section>
+<h2>Plans</h2><div class="table-wrap"><table><thead><tr><th>Plan</th><th>Period</th><th class="num">Bonus at target</th><th class="num">Bonus</th><th class="num">Share</th><th>Status</th></tr></thead>
+<tbody>{{range $v.Sheets}}<tr><td><a href="/sheets/{{.ID}}">{{.Plan.Name}}</a></td><td>{{.Plan.From}} to {{.Plan.To}}</td><td class="num">{{.Calc.Bonus}}</td><td class="num">{{.Payout}}</td><td class="num">{{.Calc.Now.Percent}}</td><td>{{badge .Plan.StatusKind .Plan.StatusText}}</td></tr>
+{{else}}<tr><td colspan="6" class="empty">Not in a plan yet.</td></tr>{{end}}</tbody></table></div>
+{{if $v.Bars}}<section class="card"><h2>Bonus by plan</h2>{{bars $v.Bars}}</section>{{end}}
+{{if and (not $v.Active) (not $v.Erased) (can $ "admin")}}<section class="card"><h2>Personal data</h2><p>Erases the name, the login, the reasons of adjustments and the questions. Results and amounts stay under the code. Older backups still hold the data. The user account is deleted separately.</p><form method="post" action="/reps/{{$v.ID}}/erase" data-confirm="Erase this data for good?">{{csrf $}}<button class="danger" type="submit">Erase personal data</button></form></section>{{end}}
+{{template "history" $v.History}}
+{{end}}

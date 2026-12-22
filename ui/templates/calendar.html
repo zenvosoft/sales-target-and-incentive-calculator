@@ -1,0 +1,7 @@
+{{define "content"}}{{$man := can $ "supervisor"}}
+<h1>Calendar</h1><p class="hint">Working days decide the pace, the amount needed per day, and the share of reps who join late or leave early.</p>
+<div class="grid two"><section class="card"><h2>Working days</h2>{{if $man}}<form method="post" action="/calendar/week">{{csrf $}}{{range .D.Week}}<label class="day"><input type="checkbox" value="on" name="day_{{.Key}}"{{if .On}} checked{{end}}> {{.Name}}</label>{{end}}<button type="submit">Save</button></form>{{else}}<ul>{{range .D.Week}}{{if .On}}<li>{{.Name}}</li>{{end}}{{end}}</ul>{{end}}</section>
+<section class="card"><h2>Holidays</h2>{{range .D.Holidays}}<div class="row"><span>{{.Date}} {{.Name}}</span>{{if $man}}<form method="post" action="/holidays/{{.ID}}/delete">{{csrf $}}<button class="ghost" type="submit">Delete</button></form>{{end}}</div>{{else}}<p class="empty">No holidays.</p>{{end}}
+{{if $man}}<form class="inline" method="post" action="/calendar/holidays">{{csrf $}}<div class="field"><label for="date">Date</label><input id="date" type="date" name="date" required></div><div class="field grow"><label for="name">Name</label><input id="name" name="name" maxlength="60" required></div><button type="submit">Add</button></form>{{end}}</section></div>
+<p class="hint">A change here changes all plans that are not closed yet.</p>
+{{end}}

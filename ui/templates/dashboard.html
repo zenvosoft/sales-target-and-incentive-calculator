@@ -1,0 +1,16 @@
+{{define "content"}}{{$d := .D}}
+<div class="page-head"><h1>Dashboard</h1><div class="actions"><a class="button" href="/results/import">Import results</a><a class="button ghost" href="/plans">Plans</a></div></div>
+{{range $d.ToClose}}<p class="notice">{{.Name}} ended on {{.To}}. <a href="/plans/{{.ID}}">Close it</a> when all results are in.</p>{{end}}
+{{range $d.ToApprove}}<p class="notice">{{.Name}} was closed by {{.ClosedBy}} and <a href="/plans/{{.ID}}">waits for approval</a>.</p>{{end}}
+{{range $d.ToPay}}<p class="notice">{{.Name}} is approved. <a href="/plans/{{.ID}}">Send the list to payroll</a>.</p>{{end}}
+{{range $p := $d.Plans}}<section class="card"><div class="page-head"><h2><a href="/plans/{{$p.ID}}">{{$p.Name}}</a></h2><span class="hint">{{$p.From}} to {{$p.To}}{{with $p.Sheets}}{{with index . 0}}{{if .Calc.AsOf}}, results to {{.Calc.AsOf}}{{end}}{{end}}{{end}}</span></div>
+<div class="stats"><div class="stat"><strong>{{$p.Now}}</strong><span>bonus reached so far</span></div><div class="stat"><strong>{{$p.Expected}}</strong><span>expected at this pace</span></div><div class="stat"><strong>{{$p.AtTarget}}</strong><span>if all {{$p.Reps}} reps are on target</span></div></div>
+<div class="table-wrap"><table><thead><tr><th>Rep</th><th>Team</th>{{range $p.Metrics}}<th class="num">{{.Measure.Name}}</th>{{end}}<th class="num">Now</th><th class="num">Expected</th></tr></thead><tbody>
+{{range $i, $s := $p.Sheets}}{{if lt $i 10}}<tr><td><a href="/sheets/{{$s.ID}}">{{$s.Rep.Label}}</a></td><td>{{or $s.Rep.Team "–"}}</td>{{range $s.Calc.Rows}}<td class="num">{{.Achieved}}</td>{{end}}<td class="num">{{$s.Payout}}</td><td class="num">{{$s.Calc.Expected.Total}} {{template "missed" $s.Calc.Expected}}</td></tr>{{end}}{{end}}</tbody></table></div>
+{{if gt $p.Reps 10}}<p class="hint">The first 10 of {{$p.Reps}} reps, the highest expected bonus first.</p>{{end}}</section>
+{{else}}<section class="card"><p class="empty">No plan is running.</p></section>{{end}}
+<div class="grid two">
+<section class="card"><h2>Questions of reps</h2>{{range $d.Questions}}<p><a href="/sheets/{{.SheetID}}">{{.Rep.Label}}</a>, {{.Plan.Name}}<br>{{.Question.Text}}</p>{{else}}<p class="empty">No open questions.</p>{{end}}</section>
+<section class="card"><h2>Adjustments to approve</h2>{{range $d.Adjustments}}<p><a href="/sheets/{{.SheetID}}">{{.Rep.Label}}</a>, {{.Plan.Name}}<br><strong>{{.Adjustment.Amount}}</strong> {{.Adjustment.Reason}}</p>{{else}}<p class="empty">Nothing to approve.</p>{{end}}</section>
+</div>
+{{end}}

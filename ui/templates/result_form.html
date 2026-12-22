@@ -1,0 +1,6 @@
+{{define "content"}}
+<section class="card"><h1>{{.D.Title}}</h1><form method="post" action="{{.D.Action}}">{{csrf $}}{{formerror .D.F}}
+<div class="form-grid">{{choose .D.F "rep" "Rep" .D.X.Reps "required"}}{{choose .D.F "measure" "Measure" .D.X.Measures "required"}}{{input .D.F "date" "Date" "date" "required"}}{{input .D.F "value" "Value" "number" "required" "step=0.01"}}{{input .D.F "ref" "Reference, for example an invoice" "text" "maxlength=60"}}</div>
+<p class="hint">Returns are negative. The same rep, measure, date and reference again replaces the value.</p>
+{{template "formend" .D.Back}}</form></section>
+{{end}}

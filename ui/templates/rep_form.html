@@ -1,0 +1,8 @@
+{{define "content"}}
+<section class="card"><h1>{{.D.Title}}</h1><form method="post" action="{{.D.Action}}">{{csrf $}}{{formerror .D.F}}
+<div class="form-grid">{{input .D.F "code" "Code" "text" "required" "maxlength=20"}}{{input .D.F "name" "Name" "text" "required" "maxlength=100"}}{{input .D.F "team" "Team" "text" "maxlength=60" "list=teams"}}{{input .D.F "username" "Login" "text" "maxlength=60" "autocomplete=off"}}</div>
+<datalist id="teams">{{range .D.X}}<option value="{{.}}"></option>{{end}}</datalist>
+{{checkbox .D.F "active" "Active"}}
+<p class="hint">The login is the username of an account with the role Sales rep. With it, the rep sees the own plans and nothing else. An administrator creates the account under "Users".</p>
+{{template "formend" .D.Back}}</form></section>
+{{end}}

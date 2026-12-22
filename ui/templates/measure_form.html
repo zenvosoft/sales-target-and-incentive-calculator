@@ -1,0 +1,7 @@
+{{define "content"}}
+<section class="card"><h1>{{.D.Title}}</h1><form method="post" action="{{.D.Action}}">{{csrf $}}{{formerror .D.F}}
+<div class="form-grid">{{input .D.F "code" "Code" "text" "required" "maxlength=20"}}{{input .D.F "name" "Name" "text" "required" "maxlength=60"}}{{input .D.F "unit" "Unit, for example USD, shops or %" "text" "maxlength=20"}}{{choose .D.F "kind" "How it counts" .D.X "required"}}</div>
+{{checkbox .D.F "active" "Active"}}
+<p class="hint">A higher result is always better. For something that should be low, such as overdue invoices, measure the opposite: invoices paid in time.</p>
+{{template "formend" .D.Back}}</form></section>
+{{end}}

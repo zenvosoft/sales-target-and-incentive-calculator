@@ -1,0 +1,9 @@
+{{define "content"}}{{$d := .D}}
+<div class="page-head"><h1>Report</h1><div class="actions"><a class="button ghost" href="{{$d.Export}}">Export CSV</a><button class="ghost" type="button" data-print>Print</button></div></div>
+<form class="filters" method="get" action="/reports">{{input $d.F "from" "Plans that end from" "date"}}{{input $d.F "to" "to" "date"}}<button type="submit">Show</button></form>
+<div class="stats"><div class="stat"><strong>{{$d.All.Payout}}</strong><span>bonus with adjustments</span></div><div class="stat"><strong>{{pct $d.All.Share}}</strong><span>of the bonus at target</span></div><div class="stat"><strong>{{$d.All.Hit}} of {{$d.All.Reps}}</strong><span>reached the full bonus</span></div></div>
+<div class="table-wrap"><table><thead><tr><th>Plan</th><th>Team</th><th class="num">Reps</th><th class="num">On full bonus</th><th class="num">Bonus at target</th><th class="num">Bonus</th><th class="num">Adjusted</th><th class="num">Payout</th><th class="num">Share</th><th>Status</th></tr></thead>
+<tbody>{{range $d.Rows}}<tr><td><a href="/plans/{{.Plan.ID}}">{{.Plan.Name}}</a></td><td>{{or .Team "no team"}}</td><td class="num">{{.Reps}}</td><td class="num">{{.Hit}}</td><td class="num">{{.AtTarget}}</td><td class="num">{{.Bonus}}</td><td class="num">{{.Adjusted}}</td><td class="num">{{.Payout}}</td><td class="num">{{pct .Share}}</td><td>{{badge .Plan.StatusKind .Plan.StatusText}}</td></tr>
+{{else}}<tr><td colspan="10" class="empty">No plans in this period.</td></tr>{{end}}</tbody></table></div>
+<p class="hint">Share = payout ÷ bonus at target. Running plans show the bonus reached so far. If hardly anybody or nearly everybody gets the full bonus, look at the targets.</p>
+{{end}}

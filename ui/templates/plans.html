@@ -1,0 +1,6 @@
+{{define "content"}}
+<div class="page-head"><h1>Plans</h1>{{if can $ "supervisor"}}<a class="button" href="/plans/new">Add plan</a>{{end}}</div>
+<div class="table-wrap"><table><thead><tr><th>Plan</th><th>Period</th><th class="num">Reps</th><th class="num">Bonus at target</th><th class="num">Bonus now</th><th class="num">Expected</th><th>Status</th></tr></thead>
+<tbody>{{range .D.Rows}}<tr><td><a href="/plans/{{.ID}}">{{.Name}}</a></td><td>{{.From}} to {{.To}}</td><td class="num">{{.Reps}}</td><td class="num">{{.AtTarget}}</td><td class="num">{{.Now}}</td><td class="num">{{if .Frozen}}–{{else}}{{.Expected}}{{end}}</td><td>{{badge .StatusKind .StatusText}}</td></tr>
+{{else}}<tr><td colspan="7" class="empty">No plans. Add measures and reps first, then a plan.</td></tr>{{end}}</tbody></table></div>{{pager .D.Pager}}
+{{end}}

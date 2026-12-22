@@ -1,0 +1,9 @@
+{{define "content"}}{{$d := .D}}
+<h1>My bonus</h1>
+{{if not $d.Linked}}<section class="card"><p>Your login is not linked to a rep. Ask your sales analyst to enter it on your record.</p></section>{{else}}
+{{range $d.Sheets}}<section class="card"><div class="page-head"><h2><a href="/sheets/{{.ID}}">{{.Plan.Name}}</a> {{badge .Plan.StatusKind .Plan.StatusText}}</h2><span class="hint">{{.Plan.From}} to {{.Plan.To}}</span></div>
+<div class="stats"><div class="stat good"><strong>{{.Payout}}</strong><span>{{if .Fixed}}final bonus{{else}}bonus reached so far{{end}}</span></div>{{if not .Fixed}}<div class="stat"><strong>{{if .Calc.Projected}}{{.Calc.Expected.Total}}{{else}}–{{end}}</strong><span>expected at this pace</span></div><div class="stat"><strong>{{.Calc.Left}}</strong><span>working days left</span></div>{{end}}</div>
+{{range .Calc.Rows}}<div class="row"><span>{{.Name}}</span><span>{{template "reached" .Achieved}} {{.Achieved}}</span></div>{{end}}
+<p><a class="button ghost" href="/sheets/{{.ID}}">Details and calculator</a></p></section>
+{{else}}<section class="card"><p class="empty">You are not in a running plan.</p></section>{{end}}{{end}}
+{{end}}

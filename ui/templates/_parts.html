@@ -1,0 +1,11 @@
+{{define "history"}}<section class="card no-print"><h2>History</h2>
+{{if .}}<ul class="history">{{range .}}<li><span class="hint">{{datetime .CreatedAt}}</span> <strong>{{.Actor}}</strong> {{.Action}}{{if .Detail}}: {{.Detail}}{{end}}</li>{{end}}</ul>{{else}}<p class="empty">Nothing recorded yet.</p>{{end}}
+</section>{{end}}
+
+{{define "reached"}}<progress max="100" value="{{.Plain}}">{{.}}</progress>{{end}}
+
+{{define "missed"}}{{if .Missed}}{{badge "bad" (print "Gate missed: " .Missed)}}{{else if .Capped}}{{badge "warn" "Capped"}}{{end}}{{end}}
+
+{{define "steps"}}{{$p := .Plan}}<ul>{{range .Steps}}<li>from {{.From}} of the target: {{.Pay}} of the bonus</li>{{end}}</ul><p class="hint">{{if $p.Linear}}In between, the bonus grows evenly from step to step.{{else}}In between, the bonus of the lower step is paid.{{end}} Below the first step nothing is paid.{{if $p.Cap}} At most {{$p.Cap}} of the bonus at target is paid.{{end}}</p>{{end}}
+
+{{define "formend"}}<div class="actions"><button type="submit">Save</button><a class="button ghost" href="{{.}}">Cancel</a></div>{{end}}

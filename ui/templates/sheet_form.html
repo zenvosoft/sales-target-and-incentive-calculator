@@ -1,0 +1,8 @@
+{{define "content"}}{{$x := .D.X}}{{$f := .D.F}}
+<section class="card"><h1>{{.D.Title}}</h1><p class="hint">{{$x.Plan.Name}}, {{$x.Plan.From}} to {{$x.Plan.To}}</p><form method="post" action="{{.D.Action}}">{{csrf $}}{{formerror $f}}
+<div class="form-grid">{{if .D.New}}{{choose $f "rep_id" "Rep" $x.Reps "required"}}{{end}}{{input $f "bonus" "Bonus at target for the whole period" "number" "required" "min=0" "step=0.01"}}{{input $f "from" "First day in the plan" "date" "required"}}{{input $f "to" "Last day in the plan" "date" "required"}}</div>
+<h2>Targets for the whole period</h2>
+{{if $x.Metrics}}<div class="form-grid">{{range $x.Metrics}}{{input $f (print "target_" .ID) (print .Measure.Name " " .Measure.Unit) "number" "required" "min=0" "step=0.01"}}{{end}}</div>{{else}}<p class="empty">The plan has no measures yet.</p>{{end}}
+<p class="hint">Enter bonus and targets for the whole period, also for a rep who joins later or leaves early. They are reduced by working days: {{$x.Plan.Name}} knows the first and last day. A level, such as the share of shops reached, is not reduced.</p>
+{{template "formend" .D.Back}}</form></section>
+{{end}}

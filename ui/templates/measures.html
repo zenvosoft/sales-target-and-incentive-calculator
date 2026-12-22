@@ -1,0 +1,6 @@
+{{define "content"}}
+<div class="page-head"><h1>Measures</h1>{{if can $ "supervisor"}}<a class="button" href="/measures/new">Add measure</a>{{end}}</div>
+<div class="table-wrap"><table><thead><tr><th>Measure</th><th>Unit</th><th>How it counts</th><th></th></tr></thead>
+<tbody>{{range .D}}<tr><td>{{if can $ "supervisor"}}<a href="/measures/{{.ID}}/edit">{{.Label}}</a>{{else}}{{.Label}}{{end}}</td><td>{{or .Unit "–"}}</td><td>{{.KindText}}</td><td>{{if not .Active}}{{badge "muted" "Not active"}}{{end}}</td></tr>
+{{else}}<tr><td colspan="4" class="empty">No measures. Examples: sales, new shops, share of shops reached.</td></tr>{{end}}</tbody></table></div>
+{{end}}

@@ -1,0 +1,11 @@
+{{define "content"}}
+<section class="card"><h1>Import results</h1><form method="post" action="/results/import" enctype="multipart/form-data">{{csrf $}}{{formerror .D.F}}
+<div class="field"><label for="file">CSV file</label><input id="file" type="file" name="file" accept=".csv,text/csv"></div>
+{{textarea .D.F "text" "Or paste the lines here"}}
+<div class="actions"><button type="submit">Import</button><a class="button ghost" href="/results">Cancel</a></div></form></section>
+<section class="card"><h2>Format</h2><pre>rep,measure,date,value,ref
+R100,SALES,2026-03-02,1840.50,INV-7001
+R100,SALES,2026-03-04,-120.00,RET-0099
+R100,SHOPS,2026-03-31,87.5,</pre>
+<ul><li>Comma or semicolon separates the columns. The column ref can be left out.</li><li>Rep, measure, date and ref together name a result. The same line again changes nothing, another value replaces the old one. So two results of one day need different references, or one line with the sum.</li><li>One wrong line stops the whole file.</li></ul></section>
+{{end}}

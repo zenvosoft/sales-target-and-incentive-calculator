@@ -1,0 +1,7 @@
+{{define "content"}}
+<div class="page-head"><h1>Results</h1><div class="actions"><a class="button" href="/results/import">Import a file</a><a class="button ghost" href="/results/new">Enter a result</a><a class="button ghost" href="{{.D.Export}}">Export CSV</a></div></div>
+<form class="filters" method="get" action="/results">{{choose .D.F "rep" "Rep" .D.Reps}}{{choose .D.F "measure" "Measure" .D.Measures}}{{input .D.F "from" "From" "date"}}{{input .D.F "to" "to" "date"}}<button type="submit">Show</button><a class="button ghost" href="/results">Clear</a></form>
+<div class="table-wrap"><table><thead><tr><th>Date</th><th>Rep</th><th>Measure</th><th class="num">Value</th><th>Reference</th><th></th></tr></thead>
+<tbody>{{range .D.Rows}}<tr><td>{{.Date}}</td><td><a href="/reps/{{.RepID}}">{{.Rep.Label}}</a></td><td>{{.Measure.Name}}</td><td class="num{{if lt .Value 0}} minus{{end}}">{{.Value}} {{.Measure.Unit}}</td><td>{{or .Ref "–"}}</td><td><form method="post" action="/results/{{.ID}}/delete" data-confirm="Delete this result?">{{csrf $}}<button class="ghost" type="submit">Delete</button></form></td></tr>
+{{else}}<tr><td colspan="6" class="empty">No results.</td></tr>{{end}}</tbody></table></div>{{pager .D.Pager}}
+{{end}}

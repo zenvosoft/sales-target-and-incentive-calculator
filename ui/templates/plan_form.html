@@ -1,0 +1,7 @@
+{{define "content"}}
+<section class="card"><h1>{{.D.Title}}</h1><form method="post" action="{{.D.Action}}">{{csrf $}}{{formerror .D.F}}
+<div class="form-grid">{{input .D.F "name" "Name" "text" "required" "maxlength=100"}}{{input .D.F "from" "First day" "date" "required"}}{{input .D.F "to" "Last day" "date" "required"}}{{input .D.F "cap" "Pay at most % of the bonus at target, 0 for no cap" "number" "min=0" "step=0.01"}}</div>
+{{checkbox .D.F "linear" "The bonus grows evenly between the steps"}}{{textarea .D.F "note" "Note for managers and analysts"}}
+<p class="hint">Measures, weights, steps and reps are added on the page of the plan.</p>
+{{template "formend" .D.Back}}</form></section>
+{{end}}
